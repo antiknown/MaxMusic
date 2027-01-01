@@ -131,6 +131,9 @@ jobs:
           cd main && make clean package FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless SIDELOADING=1
           mv packages/*.deb ../maxmusic.deb
 
+      - name: Install dpkg (for reading .deb metadata)
+        run: brew install dpkg
+
       - name: Get MaxMusic Version
         run: |
           MAXMUSIC_VERSION=$(dpkg-deb -f maxmusic.deb Version)
